@@ -1,11 +1,11 @@
-const openRouterUrl = "https://openrouter.ai/api/v1/chat/completions"
-const model = "deepseek/deepseek-chat"
+const openRouterUrl = process.env.AI_API_URL || "https://openrouter.ai/api/v1/chat/completions"
+const model = process.env.AI_MODEL || "deepseek/deepseek-chat"
 
 export const generateResponse = async (prompt) => {
     const res = await fetch(openRouterUrl, {
         method: 'POST',
         headers: {
-            Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+           Authorization: `Bearer ${process.env.AI_API_KEY || process.env.OPENROUTER_API_KEY}`,
             'Content-Type': 'application/json',
         },
         body: JSON.stringify({
